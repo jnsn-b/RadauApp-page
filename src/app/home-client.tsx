@@ -5,7 +5,7 @@ import Header from "@/components/header";
 import HeroSection from "@/components/hero-section";
 import ServicesSection from "@/components/services-section";
 import WorkSection from "@/components/work-section";
-import BenefitsSection from "@/components/benefits-section";
+import BenefitsSection, { type BenefitsContent } from "@/components/benefits-section";
 import CtaSection from "@/components/cta-section";
 import Footer from "@/components/footer";
 import CookieBanner from "@/components/cookie-banner";
@@ -192,7 +192,7 @@ const translations = {
     cta: {
       title: "Questions fréquentes",
       faqs: [
-        { question: "Comment verrouiller l'iPhone pour qu'une seule application soit utilisable ?", answer: <>Avec la fonction iOS « Accès guidé » (sous Réglages > Accessibilité). Elle permet de restreindre l'appareil à RadauApp. Apple propose un <a href="https://support.apple.com/fr-fr/111795" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">guide officiel</a> à ce sujet.</> },
+        { question: "Comment verrouiller l'iPhone pour qu'une seule application soit utilisable ?", answer: <>Avec la fonction iOS « Accès guidé » (sous Réglages &gt; Accessibilité). Elle permet de restreindre l'appareil à RadauApp. Apple propose un <a href="https://support.apple.com/fr-fr/111795" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">guide officiel</a> à ce sujet.</> },
         { question: "L'application fonctionne-t-elle aussi sur l'iPad ?", answer: "Une version pour iPad est prévue et sera bientôt disponible, afin que les appareils mis au rebut puissent également avoir une seconde vie !" },
         { question: "Quels appareils sont pris en charge ?", answer: "RadauApp fonctionne sur tous les iPhone à partir du modèle 6s avec iOS 15 ou plus récent. Vous pouvez ainsi donner une nouvelle vie utile même aux appareils plus anciens." },
         { question: "Comment gérer les playlists ?", answer: "Les playlists musicales sont gérées dans iTunes ou l'application Apple Music. Vous pouvez y abonner et gérer des chansons dans des playlists. RadauApp récupère ces playlists et les présente de manière adaptée aux enfants. En mode parent, vous pouvez modifier l'apparence des playlists." },
@@ -259,7 +259,7 @@ const translations = {
     cta: {
       title: "Preguntas frecuentes",
       faqs: [
-        { question: "¿Cómo bloqueo el iPhone para que solo se pueda usar una aplicación?", answer: <>Con la función de iOS 'Acceso Guiado' (en Ajustes > Accesibilidad). Esto permite restringir el dispositivo a la RadauApp. Apple ofrece una <a href="https://support.apple.com/es-es/111795" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">guía oficial</a> para ello.</> },
+        { question: "¿Cómo bloqueo el iPhone para que solo se pueda usar una aplicación?", answer: <>Con la función de iOS 'Acceso Guiado' (en Ajustes &gt; Accesibilidad). Esto permite restringir el dispositivo a la RadauApp. Apple ofrece una <a href="https://support.apple.com/es-es/111795" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">guía oficial</a> para ello.</> },
         { question: "¿La aplicación también funciona en el iPad?", answer: "¡Se está planeando una versión para iPad y estará disponible pronto, para que los dispositivos en desuso también puedan tener una segunda vida!" },
         { question: "¿Qué dispositivos son compatibles?", answer: "RadauApp funciona en cualquier iPhone a partir del modelo 6s con iOS 15 o posterior. Así puedes dar una nueva vida útil a dispositivos más antiguos." },
         { question: "¿Cómo gestiono las listas de reproducción?", answer: "Las listas de reproducción de música se gestionan en iTunes o en la aplicación Apple Music. Allí puedes suscribirte y gestionar canciones en listas de reproducción. RadauApp recupera estas listas y las presenta de forma adaptada para niños. En el modo para padres puedes editar la apariencia de las listas." },
@@ -282,7 +282,7 @@ const translations = {
       privacyPolicy: "Nuestra política de privacidad."
     }
   }
-};
+} satisfies Record<Language, { benefits: BenefitsContent; [section: string]: unknown }>;
 
 export default function HomeClient() {
   const [language, setLanguage] = useState<Language>("de");
